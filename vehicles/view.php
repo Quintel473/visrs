@@ -109,7 +109,7 @@ if (!$vehicle) {
 | Role-Based Access Control
 |--------------------------------------------------------------------------
 | Admin, Police, and regular Users can view any vehicle.
-| Sellers can only view vehicles they are selling or own.
+| Sellers have been removed from the system.
 */
 
 $currentRole = $_SESSION["Role"] ?? 'User';
@@ -117,50 +117,8 @@ $currentUserId = $_SESSION["UserID"] ?? 0;
 
 $isAdminOrPolice = in_array($currentRole, ['Admin', 'Police']);
 
-if (!$isAdminOrPolice) {
-    if ($currentRole === 'Seller') {
-        $isSelling = (int)$vehicle["SellerID"] === $currentUserId;
-        $isOwning = (int)$vehicle["OwnerUserID"] === $currentUserId;
-        
-        if (!$isSelling && !$isOwning) {
-            http_response_code(403);
-            $pageTitle = "Access Denied";
-            require_once "../includes/head.php";
-            ?>
-            <body>
-            <div class="layout">
-                <main class="main-content" style="margin-left:0; width:100%;">
-                    <div class="content" style="max-width:700px; margin:80px auto;">
-                        <div class="card">
-                            <div style="background:#fee2e2; color:#991b1b; padding:14px; border-radius:8px; margin-bottom:20px;">
-                                <strong>Access Denied</strong>
-                            </div>
-                            <h2>You do not have permission to view this vehicle.</h2>
-                            <p>You can only view vehicles that are assigned to your Seller account.</p>
-                            <a href="index.php" class="button">Return to My Vehicles</a>
-                        </div>
-                    </div>
-                </main>
-            </div>
-            </body>
-            </html>
-            <?php
-            exit;
-        }
-    }
-    // NOTE: Regular 'User' role falls through here and is ALLOWED to view the vehicle.
-}
-
-
-/*
-|--------------------------------------------------------------------------
-| Check for Active Marketplace Listing
-|--------------------------------------------------------------------------
-*/
-
-$listingStmt = $pdo->prepare("SELECT ListingID FROM vehicle_listings WHERE VehicleID = ? LIMIT 1");
-$listingStmt->execute([$vehicleID]);
-$activeListing = $listingStmt->fetch();
+// Note: Regular 'User' roles are allowed to view any vehicle.
+// Edit and Delete buttons are handled separately in the HTML below.
 
 
 /*
@@ -472,7 +430,7 @@ require_once "../includes/head.php";
                     <a href="../insurance/?vehicle_id=<?= (int) $vehicle["VehicleID"] ?>" class="button button-secondary">Insurance Records (<?= $insuranceCount ?>)</a>
                     <a href="../accidents/?vehicle_id=<?= (int) $vehicle["VehicleID"] ?>" class="button button-secondary">Accident Records (<?= $accidentCount ?>)</a>
                     
-                    <?php if (hasRole(["Admin", "Police", "Seller"])): ?>
+                    <?php if ($isAdminOrPolice): ?>
                         <a href="documents.php?id=<?= (int) $vehicle["VehicleID"] ?>" class="button button-secondary">📁 Documents</a>
                     <?php endif; ?>
                 </div>
@@ -483,13 +441,6 @@ require_once "../includes/head.php";
                     
                     <?php if (canManageVehicles()): ?>
                         <a href="edit.php?id=<?= (int) $vehicle["VehicleID"] ?>" class="button">Edit Vehicle</a>
-                    <?php endif; ?>
-
-                    <!-- NEW: Edit Marketplace Listing Button -->
-                    <?php if ($activeListing && ($isAdminOrPolice || $currentRole === 'Seller')): ?>
-                        <a href="../marketplace/edit.php?id=<?= (int) $activeListing["ListingID"] ?>" class="button" style="background:#f59e0b; color:#fff;">
-                            ✏️ Edit Marketplace Listing
-                        </a>
                     <?php endif; ?>
                 </div>
             </section>

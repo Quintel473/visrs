@@ -637,19 +637,6 @@ require_once "../includes/head.php";
                                 </div>
                             </div>
 
-
-                            <!-- SELLER NOTICE -->
-                            <?php if (hasRole(["Seller"])): ?>
-                                <div class="seller-assignment-notice">
-                                    <div class="seller-assignment-icon">ℹ</div>
-                                    <div>
-                                        <strong>Seller Vehicle Assignment</strong><br>
-                                        Because you are logged in as a Seller, this vehicle will automatically be associated with your seller account. You will then be able to list this vehicle for sale in the marketplace.
-                                    </div>
-                                </div>
-                            <?php endif; ?>
-
-
                             <!-- ACTIONS -->
                             <div class="vehicle-form-actions">
                                 <a href="/visrs/vehicles/index.php" class="vehicle-button vehicle-button-secondary">Cancel</a>

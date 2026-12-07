@@ -249,7 +249,6 @@ function canManageVehicles()
             [
                 "Admin",
                 "Police",
-                "Seller"
             ],
             true
         );
