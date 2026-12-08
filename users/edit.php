@@ -179,7 +179,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $validRoles = [
         "Admin",
         "Police",
-        "Seller",
+        "Insurance",
         "User"
     ];
 
@@ -435,6 +435,19 @@ require_once "../includes/head.php";
 
 ?>
 
+<style>
+    /* Dark mode override for the error banner */
+    [data-theme="dark"] div[style*="background:#fee2e2"] {
+        background: #7f1d1d !important;
+        color: #fecaca !important;
+    }
+    
+    [data-theme="dark"] select {
+        background: #0f172a !important;
+        color: #e2e8f0 !important;
+        border-color: #334155 !important;
+    }
+</style>
 
 <body>
 
@@ -771,12 +784,12 @@ require_once "../includes/head.php";
 
 
                                 <option
-                                    value="Seller"
-                                    <?= $role === "Seller"
+                                    value="Insurance"
+                                    <?= $role === "Insurance"
                                         ? "selected"
                                         : "" ?>
                                 >
-                                    Seller
+                                    Insurance Company
                                 </option>
 
 

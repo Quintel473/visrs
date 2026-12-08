@@ -99,7 +99,7 @@ if (!isset($_SESSION["UserID"])) {
 $validRoles = [
     "Admin",
     "Police",
-    "Seller",
+    "Insurance",
     "User"
 ];
 
@@ -308,7 +308,8 @@ function canManageInsurance()
             $_SESSION["Role"],
             [
                 "Admin",
-                "Police"
+                "Police",
+                "Insurance"
             ],
             true
         );

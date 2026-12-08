@@ -1071,9 +1071,15 @@ tbody tr:last-child td {
     color: #166534;
 }
 
-.user-role-seller {
-    background: #fef3c7;
-    color: #92400e;
+.user-role-insurance {
+    background: #e0f2fe; /* Light blue */
+    color: #0369a1;      /* Dark blue */
+}
+
+/* Dark Mode */
+[data-theme="dark"] .user-role-insurance {
+    background: #0c4a6e;
+    color: #7dd3fc;
 }
 
 

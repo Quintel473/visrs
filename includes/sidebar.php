@@ -3,7 +3,7 @@ $activePage = $activePage ?? "";
 
 // Get the current user's role to control menu visibility
 $currentRole = $_SESSION["Role"] ?? "User";
-$isStaff = in_array($currentRole, ['Admin', 'Police']);
+$isStaff = in_array($currentRole, ['Admin', 'Police', 'Insurance']);
 ?>
 
 <aside class="sidebar" id="mobile-sidebar">
@@ -75,7 +75,7 @@ $isStaff = in_array($currentRole, ['Admin', 'Police']);
             <span class="sidebar-text" data-i18n="vehicles">Vehicles</span>
         </a>
 
-        <!-- OWNERS (Only visible to Admin, Police, Seller) -->
+        <!-- OWNERS (Only visible to Admin, Police, Insurance) -->
         <?php if ($isStaff): ?>
             <a href="/visrs/owners/" class="<?= $activePage === 'owners' ? 'active' : '' ?>" title="Owners">
                 <span class="sidebar-icon">

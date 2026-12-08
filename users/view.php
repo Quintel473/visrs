@@ -68,7 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["action"]) && $_POST["
 $roleClass = "user-role user-role-default";
 if ($user["Role"] === "Admin") $roleClass = "user-role user-role-admin";
 elseif ($user["Role"] === "Police") $roleClass = "user-role user-role-police";
-elseif ($user["Role"] === "Seller") $roleClass = "user-role user-role-seller";
+elseif ($user["Role"] === "Insurance") $roleClass = "user-role user-role-insurance";
 
 $displayRole = ($user["Role"] === "Admin") ? "Administrator" : $user["Role"];
 
@@ -80,7 +80,7 @@ require_once "../includes/head.php";
     .user-role-default { background: #f3f4f6; color: #374151; }
     .user-role-admin { background: #dbeafe; color: #1d4ed8; }
     .user-role-police { background: #dcfce7; color: #166534; }
-    .user-role-seller { background: #fef3c7; color: #92400e; }
+    .user-role-insurance { background: #e0f2fe; color: #0369a1; }
 
     .user-detail-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid #f1f5f9; }
     .user-detail-row:last-child { border-bottom: none; }
@@ -96,11 +96,24 @@ require_once "../includes/head.php";
     [data-theme="dark"] .user-role-default { background: #334155; color: #cbd5e1; }
     [data-theme="dark"] .user-role-admin { background: #1e3a8a; color: #bfdbfe; }
     [data-theme="dark"] .user-role-police { background: #064e3b; color: #6ee7b7; }
-    [data-theme="dark"] .user-role-seller { background: #78350f; color: #fcd34d; }
+    [data-theme="dark"] .user-role-insurance { background: #0c4a6e; color: #7dd3fc; }
+    
     [data-theme="dark"] .user-detail-row { border-bottom-color: #334155; }
     [data-theme="dark"] .user-detail-label { color: #94a3b8; }
     [data-theme="dark"] .user-detail-value { color: #f8fafc; }
     [data-theme="dark"] div[style*="background:#f8fafc"] { background: #1e293b !important; }
+    
+    /* Dark mode password reset form */
+    [data-theme="dark"] input[type="text"] {
+        background: #0f172a;
+        border-color: #334155;
+        color: #e2e8f0;
+    }
+    
+    /* Dark mode divider line */
+    [data-theme="dark"] div[style*="border-top:1px solid #e5e7eb"] {
+        border-top-color: #334155 !important;
+    }
 </style>
 
 <body>

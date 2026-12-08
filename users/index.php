@@ -38,7 +38,7 @@ if (!in_array($filter, ["2fa_on", "2fa_off", "2fa_warn"], true)) {
 |--------------------------------------------------------------------------
 */
 
-$perPage = 50; // Increased slightly so full roles group together
+$perPage = 50;
 
 $whereSql = "";
 
@@ -95,7 +95,7 @@ $stmt = $pdo->prepare("
         CASE Role 
             WHEN 'Admin' THEN 1 
             WHEN 'Police' THEN 2 
-            WHEN 'Seller' THEN 3 
+            WHEN 'Insurance' THEN 3 
             ELSE 4 
         END ASC,
         LastName ASC,
@@ -144,7 +144,7 @@ require_once "../includes/head.php";
     .user-role-default { background:#f3f4f6; color:#374151; }
     .user-role-admin { background:#dbeafe; color:#1d4ed8; }
     .user-role-police { background:#dcfce7; color:#166534; }
-    .user-role-seller { background:#fef3c7; color:#92400e; }
+    .user-role-insurance { background:#e0f2fe; color:#0369a1; }
 
     /* 2FA Status Badges */
     .twofa-status {
@@ -165,6 +165,11 @@ require_once "../includes/head.php";
     .twofa-status-warn { background:#fef3c7; color:#92400e; }
 
     /* Dark mode */
+    [data-theme="dark"] .user-role-default { background:#334155; color:#cbd5e1; }
+    [data-theme="dark"] .user-role-admin { background:#1e3a8a; color:#bfdbfe; }
+    [data-theme="dark"] .user-role-police { background:#064e3b; color:#6ee7b7; }
+    [data-theme="dark"] .user-role-insurance { background:#0c4a6e; color:#7dd3fc; }
+
     [data-theme="dark"] .twofa-status-on { background:#064e3b; color:#6ee7b7; }
     [data-theme="dark"] .twofa-status-off { background:#334155; color:#cbd5e1; }
     [data-theme="dark"] .twofa-status-warn { background:#78350f; color:#fcd34d; }
@@ -310,11 +315,6 @@ require_once "../includes/head.php";
                 <div class="auto-dismiss" style="background:#fee2e2; color:#991b1b; padding:14px; border-radius:8px; margin-bottom:20px;">
                     <strong>Invalid request.</strong>
                     <p style="margin:6px 0 0 0;">The requested operation could not be completed.</p>
-                </div>
-            <?php elseif ($error === "has_audit_logs"): ?>
-                <div class="auto-dismiss" style="background:#fee2e2; color:#991b1b; padding:14px; border-radius:8px; margin-bottom:20px;">
-                    <strong>User cannot be deleted.</strong>
-                    <p style="margin:6px 0 0 0;">This user has existing audit records. The account cannot be deleted because the VISRS audit trail must remain intact.</p>
                 </div>
             <?php elseif ($error === "delete_failed"): ?>
                 <div class="auto-dismiss" style="background:#fee2e2; color:#991b1b; padding:14px; border-radius:8px; margin-bottom:20px;">
@@ -508,10 +508,10 @@ require_once "../includes/head.php";
                                             $groupLabel = "Police Officers";
                                             // Badge Icon
                                             $groupIconSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>';
-                                        } elseif ($groupRole === "Seller") {
-                                            $groupLabel = "Sellers";
-                                            // Handshake / Store Icon
-                                            $groupIconSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>';
+                                        } elseif ($groupRole === "Insurance") {
+                                            $groupLabel = "Insurance Companies";
+                                            // Document/Briefcase Icon
+                                            $groupIconSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>';
                                         } else {
                                             $groupLabel = "Vehicle Owners (Basic Users)";
                                             // User Icon
@@ -534,7 +534,7 @@ require_once "../includes/head.php";
                                         $roleClass = "user-role user-role-default";
                                         if ($user["Role"] === "Admin") { $roleClass = "user-role user-role-admin"; } 
                                         elseif ($user["Role"] === "Police") { $roleClass = "user-role user-role-police"; } 
-                                        elseif ($user["Role"] === "Seller") { $roleClass = "user-role user-role-seller"; }
+                                        elseif ($user["Role"] === "Insurance") { $roleClass = "user-role user-role-insurance"; }
 
                                         $listedUserID = (int) $user["UserID"];
                                         $isSelf = $listedUserID === $currentUserID;
