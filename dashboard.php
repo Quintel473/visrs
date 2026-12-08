@@ -8,9 +8,6 @@ $activePage = "dashboard";
 
 require_once "includes/functions.php";
 
-generateScheduledNotifications($pdo);
-
-
 /*
 |--------------------------------------------------------------------------
 | Role-Based Access Control Setup
